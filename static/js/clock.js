@@ -44,6 +44,7 @@ const el = {
   whiteRating: $('white-rating'),
   blackRating: $('black-rating'),
   readerModel: $('reader-model'),
+  boardSet: $('board-set'),
   readerNote: $('reader-note'),
   startBtn: $('start-btn'),
   setupError: $('setup-error'),
@@ -249,6 +250,7 @@ async function showSetup() {
   }
   el.readerModel.value = defaults.reader_model || models[0];
   showReaderNote();
+  el.boardSet.value = defaults.board_set || 'green-mat';
   el.whiteName.value = defaults.white_name || 'White';
   el.blackName.value = defaults.black_name || 'Black';
   el.whiteRating.value = String(defaults.white_rating || 1350);
@@ -279,6 +281,7 @@ el.startBtn.addEventListener('click', async () => {
         white_rating: wr,
         black_rating: br,
         reader_model: el.readerModel.value,
+        board_set: el.boardSet.value,
       },
     });
     startGame({ game_id: created.game_id, room: created.room },

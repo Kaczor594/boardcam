@@ -1,7 +1,7 @@
 ---
 created: 2026-11-16                 # NEVER changes
-modified: [2026-11-16, 2026-11-16, 2026-11-17, 2026-11-17, 2026-11-17, 2026-11-18, 2026-11-18, 2026-11-23, 2026-11-23]  # append-only
-sessions: [2026-11-16, 2026-11-16, 2026-11-17, 2026-11-17, 2026-11-17, 2026-11-18, 2026-11-18, 2026-11-23, 2026-11-23]  # append-only; one entry per session that touches this spec
+modified: [2026-11-16, 2026-11-16, 2026-11-17, 2026-11-17, 2026-11-17, 2026-11-18, 2026-11-18, 2026-11-23, 2026-11-23, 2026-12-05]  # append-only
+sessions: [2026-11-16, 2026-11-16, 2026-11-17, 2026-11-17, 2026-11-17, 2026-11-18, 2026-11-18, 2026-11-23, 2026-11-23, 2026-12-05]  # append-only; one entry per session that touches this spec
 commits: [d0620c2, 2b1bb2e, 74704c3, e4c1b4d, fbff00e, cfabf48, 6922fcf, a38578c, 7bde636, d101752]               # append-only; short hashes, appended as phases land
 back_refs: [planning/specs/2026-09-12-boardcam.md]
 forward_refs: []
@@ -222,6 +222,7 @@ squares cut reliably from hand-held photos.
   - [x] `gridfind --eval data/labels/wood-board`: no labels or corners yet. The `auto` mask finds about half of the 10 wooden-board photos and every grid has confidence ≤ 0.25. Marked **manual corners** (Notes) per the gate's alternative.
   - [F] `train_local --inventory`: green-mat 44 labelled (pilot 10, holdout 21, games 13) of 45 — 16 short of 60; wood-board 0 of 10.
   - [F] 2026-11-23 (rerun): green-mat 45 labelled, 45 with corners, 0 unchecked game photos, 14 sessions (pilot 10, holdout 22, games 13); classes . 1818 K 45 Q 34 R 86 B 55 N 46 P 262 k 45 q 34 r 87 b 43 n 52 p 273 — 15 short of 60. `labels --crops` wrote crops for 45 photos (checked by eye on 2779). Waits for Isaac's staged and diagonal photos.
+  - [ ] 2026-12-05 (rerun): green-mat 66 labelled (games 34, holdout 22, pilot 10), 15 sessions, 45 with corners, **21 unchecked game photos** from 2026-11-28; classes . 2689 K 66 Q 52 R 126 B 75 N 64 P 384 k 66 q 50 r 122 b 62 n 76 p 392. Count passes 60; still needs those 21 checked and tapped, plus the staged/diagonal photos. Board choice (`board_set`) now on the new-game form, but wood-board is still 0 labelled.
 
 ## Phase 6 — Local reader and the learning curve
 Train a classifier that reads the board with no API key, measure how accuracy

@@ -65,6 +65,18 @@ def test_confirmed_game_photo_flows_into_the_label_store(client, stub, tmp_path)
     assert e["fen"] == pos["confirmed"]["fen"].split()[0]
 
 
+def test_a_wood_board_game_files_its_photos_under_wood_board(client, stub, tmp_path):
+    r = client.post("/games", json={"board_set": "wood-board"})
+    assert r.status_code == 200 and r.json()["board_set"] == "wood-board"
+    gid = r.json()["game_id"]
+    confirm_one(client, gid)
+    assert f"g{gid}-001" in json.loads((tmp_path / "labels" / "wood-board" / "truth.json").read_text())
+    assert not (tmp_path / "labels" / "green-mat" / "truth.json").exists()
+    # The choice becomes the next game's default; an unknown board is refused.
+    assert client.get("/api/settings").json()["defaults"]["board_set"] == "wood-board"
+    assert client.post("/games", json={"board_set": "marble"}).status_code == 422
+
+
 def test_a_checked_label_is_not_overwritten_by_a_later_confirm(client, stub, tmp_path):
     gid = new_game(client)
     confirm_one(client, gid)

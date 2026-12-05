@@ -38,7 +38,7 @@ The new-game form's starting values and the reader choices:
 {"defaults": {"initial_ms": 600000, "increment_ms": 5000,
               "white_name": "White", "black_name": "Black",
               "white_rating": 1350, "black_rating": 1350,
-              "reader_model": "claude-fable-5-2"},
+              "reader_model": "claude-fable-5-2", "board_set": "green-mat"},
  "reader_models": ["claude-fable-5-2", "claude-sonnet-5-5", "claude-opus-5-5"]}
 ```
 `defaults` are the last values used (`data/settings.json`), else the built-ins.
@@ -46,13 +46,13 @@ The new-game form's starting values and the reader choices:
 ### `POST /games`
 Body: any subset of the `defaults` keys (§4). `422` on an out-of-range value or
 an unknown reader. Response: `game_id`, `room`, `created_at`, `initial_ms`,
-`increment_ms` and the five setting keys. Creates `data/games/<game_id>/` with
+`increment_ms` and the six setting keys. Creates `data/games/<game_id>/` with
 `meta.json`, an empty `events.jsonl` and `photos/`, and stores the body as the
 next game's defaults.
 
 ### `PATCH /api/games/{game_id}/settings`
 Body: any subset of `white_name, black_name, white_rating, black_rating,
-reader_model`. Response: all five after the change. Also updates the defaults.
+reader_model, board_set`. Response: all six after the change. Also updates the defaults.
 A changed reader applies to photos taken afterwards; a changed name or rating
 re-solves the game's lines (§8).
 
@@ -111,7 +111,7 @@ game is finished: the final position is usually photographed after Stop.
 
 | Type | Payload | Meaning |
 |---|---|---|
-| `hello` | `game_id, room, status, result, seq, config{initial_ms, increment_ms, white_name, black_name, white_rating, black_rating, reader_model}, hint_plies, t` | on connect |
+| `hello` | `game_id, room, status, result, seq, config{initial_ms, increment_ms, white_name, black_name, white_rating, black_rating, reader_model, board_set}, hint_plies, t` | on connect |
 | `position.read` | `game_id, photo` (a §5 entry) | a read finished (also returned by the upload request) |
 | `lines.ready` | `game_id, gaps` (the §8 gap summaries) | a gap was solved (sent after each gap and when the job ends) |
 | `game.finished` | `game_id, result` | a play event was refused |
@@ -133,6 +133,7 @@ hint threshold (§7) for the band of the two players' mean rating, from
 | `white_name`, `black_name` | str ≤ 40 | `White`, `Black` | |
 | `white_rating`, `black_rating` | int, 100–3500 | 1350 | **chess.com scale**; Phase 3 converts to a Maia band per player |
 | `reader_model` | `claude-fable-5-2` \| `claude-sonnet-5-5` \| `claude-opus-5-5` | `claude-fable-5-2` | reader for new photos; `local` arrives in Phase 6 |
+| `board_set` | `green-mat` \| `wood-board` | `green-mat` | label set confirmed photos are filed under (§10); a change applies to photos confirmed afterwards |
 
 `meta.json` also holds `game_id, room, created_at, status, result` and, once
 imported, `lichess_url`. The last values a game was created or edited with are

@@ -26,8 +26,14 @@ CLOCK_EVENTS = {
 READER_MODELS = ("claude-fable-5-2", "claude-sonnet-5-5", "claude-opus-5-5")
 ReaderModel = Literal["claude-fable-5-2", "claude-sonnet-5-5", "claude-opus-5-5"]
 
+# Physical board + piece set a game is played on; names the label set its
+# confirmed photos are filed under (engine/labels.py, PROTOCOL.md §10).
+BOARD_SETS = ("green-mat", "wood-board")
+BoardSet = Literal["green-mat", "wood-board"]
+
 # Game settings a player can change after the game was created.
-SETTING_KEYS = ("white_name", "black_name", "white_rating", "black_rating", "reader_model")
+SETTING_KEYS = ("white_name", "black_name", "white_rating", "black_rating", "reader_model",
+                "board_set")
 
 
 class GameConfig(BaseModel):
@@ -39,6 +45,7 @@ class GameConfig(BaseModel):
     white_rating: int = Field(default=1350, ge=100, le=3500)
     black_rating: int = Field(default=1350, ge=100, le=3500)
     reader_model: ReaderModel = "claude-fable-5-2"
+    board_set: BoardSet = "green-mat"
 
 
 class GameSettings(BaseModel):
@@ -48,6 +55,7 @@ class GameSettings(BaseModel):
     white_rating: int | None = Field(default=None, ge=100, le=3500)
     black_rating: int | None = Field(default=None, ge=100, le=3500)
     reader_model: ReaderModel | None = None
+    board_set: BoardSet | None = None
 
 
 class Confirm(BaseModel):

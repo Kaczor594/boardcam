@@ -1,6 +1,6 @@
 # Claude Code Handoff — BoardCam
 
-> Last updated: 2026-11-25
+> Last updated: 2026-12-05
 > Repo: https://github.com/Kaczor594/boardcam.git (public)
 > Branch: main
 
@@ -18,6 +18,17 @@ Plan: `planning/specs/2026-11-16-photo-positions.md` (read it first). Contracts:
 and measured accuracy). The September stand-camera spec is abandoned.
 
 ## Current State
+
+**2026-11-28 session:** board choice (`board_set`: green-mat | wood-board)
+added to the new-game form, the model and the settings PATCH; a wood-board
+game's confirmed photos now land in `data/labels/wood-board/`. Second field
+day the same morning: six games `data/games/20261128-*` (photos 6/1/8/5/7/1),
+**all recorded as green-mat**, no wood-board game was recorded. Their 21 confirmed
+photos took the green-mat label count to 66 (≥ 60), but those 21 are
+`checked: false` and have no corner taps (45 of 66 have corners). The phone
+checks from the 11-23 fixes and how the reads went that day have not been
+reviewed yet.
+
 
 Phase 5 (labelled data + grid finder) is built. Its grid-finder gate passed
 2026-11-23 on Isaac's corner taps: 45/45 green-mat photos within 0.25 squares,
@@ -88,8 +99,9 @@ DB plus untracked `data/players.json`.
   a 390 px iframe.
 - Confirmed game photos are copied into `data/labels/<meta.board_set or
   green-mat>/` on confirm (`g<game_id>-<nnn>`, `checked: false` until looked
-  at on `/label`). There is no settings control for `board_set` yet: add one
-  before the first wooden-board game.
+  at on `/label`). The game's set comes from the new-game form's **Board**
+  choice; it defaults to the last game's, so the second phone must pick it.
+  Changing it mid-game only affects photos confirmed afterwards.
 - Corner truth is in board order (a8, h8, h1, a1), never photo frame.
 - The mat's green frame band is the grid finder's main trap (see spec Notes).
 - Phone photos bend: the grid finder fits one radial lens term per photo
@@ -99,6 +111,12 @@ DB plus untracked `data/players.json`.
 - Everything is pushed (4a2332b, 2026-11-23); `data/` is never committed.
 
 ## Next Steps
+
+- [ ] Review the 2026-11-28 games: read errors, gap solves, and whether the
+      phone fixes (hint frame, either-way clock, Flip view, Accept) held up.
+      Ask Isaac whether any of them was actually played on the wood board.
+- [ ] Check the 21 new game labels on `/label` and tap their corners, then
+      re-run the Phase 5 inventory/crops gate (count now 66 ≥ 60).
 
 - [ ] Next game: check on the phone the full-screen hint frame, the
       either-way-round clock, Flip view vs "White's side in the photo", and
