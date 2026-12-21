@@ -5,6 +5,7 @@ description = "Clock-triggered over-the-board chess recorder: photos to PGN"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.115",
+    "starlette>=1.11.2",  # CVE-2026-155725: multipart charset DoS (<1.11.0); CVE-2026-155940/156195 (<1.11.2)
     "uvicorn[standard]>=0.32",
     "websockets>=13",
     "python-multipart>=0.0.12",
